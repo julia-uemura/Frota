@@ -1,0 +1,193 @@
+:root {
+  --bg: #0d1117;
+  --painel: #161b22;
+  --card: #1c232d;
+  --borda: #2d3748;
+  --texto: #e6edf3;
+  --suave: #8b98a9;
+  --ciano: #22d3ee;
+  --verde: #34d399;
+  --amarelo: #fbbf24;
+  --vermelho: #f87171;
+  --raio: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--painel);
+  border-bottom: 2px solid var(--ciano);
+}
+.marca h1 { font-size: 1.3rem; letter-spacing: 2px; color: var(--ciano); }
+.sub { font-size: .8rem; color: var(--suave); }
+.status-conexao { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--suave); }
+.relogio { font-family: Consolas, monospace; color: var(--texto); }
+.led { width: 10px; height: 10px; border-radius: 50%; background: var(--suave); }
+.led.on { background: var(--verde); box-shadow: 0 0 8px var(--verde); animation: pulso 1.6s infinite; }
+.led.off { background: var(--vermelho); box-shadow: 0 0 8px var(--vermelho); }
+@keyframes pulso { 50% { opacity: .35; } }
+
+main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+
+/* ---------- KPIs ---------- */
+.painel-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.kpi {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--ciano);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+  display: flex; flex-direction: column;
+}
+.kpi-val { font-family: Consolas, monospace; font-size: 1.6rem; font-weight: 700; }
+.kpi-lbl { font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--suave); }
+.kpi-transito { border-top-color: var(--amarelo); }
+.kpi-disp { border-top-color: var(--verde); }
+.kpi-manut { border-top-color: var(--vermelho); }
+
+/* ---------- Alerta ---------- */
+.alerta {
+  background: rgba(248,113,113,.12);
+  border: 1px solid var(--vermelho);
+  color: var(--vermelho);
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  margin-bottom: 16px;
+  font-size: .9rem;
+}
+.oculto { display: none !important; }
+
+/* ---------- Layout ---------- */
+.colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .colunas { grid-template-columns: 1fr; } }
+
+.coluna h2 {
+  font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--ciano); margin-bottom: 12px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--borda);
+}
+
+/* ---------- Formulários ---------- */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+@media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-size: .75rem; color: var(--suave); text-transform: uppercase; letter-spacing: .5px; }
+input, select {
+  background: var(--bg);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--ciano); outline-offset: 1px; }
+.acoes-form { grid-column: 1 / -1; display: flex; gap: 8px; }
+
+.btn {
+  background: var(--ciano); color: #04222a;
+  border: 0; border-radius: 6px; padding: 9px 16px;
+  font-weight: 700; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn-sec { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+.btn-peq { padding: 4px 10px; font-size: .78rem; }
+.btn-perigo { background: transparent; color: var(--vermelho); border: 1px solid var(--vermelho); }
+
+/* ---------- Filtros ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip {
+  background: var(--painel); color: var(--suave);
+  border: 1px solid var(--borda); border-radius: 999px;
+  padding: 4px 12px; font-size: .8rem; cursor: pointer;
+}
+.chip.ativo { background: var(--ciano); color: #04222a; border-color: var(--ciano); font-weight: 700; }
+
+/* ---------- Cards ---------- */
+.lista { display: grid; gap: 12px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--suave);
+  border-radius: var(--raio);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.card-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.placa {
+  font-family: Consolas, monospace; font-weight: 700; font-size: 1.05rem;
+  background: #fff; color: #111; padding: 2px 10px; border-radius: 4px;
+  border-top: 4px solid #1d4ed8; letter-spacing: 1px;
+}
+.modelo { font-weight: 600; }
+.motorista { color: var(--suave); font-size: .9rem; }
+
+.badge {
+  font-size: .72rem; font-weight: 700; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 999px; letter-spacing: .5px;
+}
+.card.em-transito { border-left-color: var(--amarelo); }
+.card.em-transito .badge { background: rgba(251,191,36,.15); color: var(--amarelo); }
+.card.disponivel { border-left-color: var(--verde); }
+.card.disponivel .badge { background: rgba(52,211,153,.15); color: var(--verde); }
+
+/* Regra do enunciado: status "Manutenção" => card com classe .erro */
+.card.erro {
+  border-color: var(--vermelho);
+  border-left-color: var(--vermelho);
+  background: rgba(248,113,113,.10);
+}
+.card.erro .badge { background: var(--vermelho); color: #2a0606; }
+
+.card-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+.card-acoes select { padding: 4px 6px; font-size: .8rem; }
+
+/* Entrega */
+.valor { font-family: Consolas, monospace; font-size: 1.15rem; color: var(--ciano); }
+.veiculo-ref { font-size: .85rem; color: var(--suave); }
+
+/* Regra do enunciado: Flexbox alinhando destino e prazo no rodapé do card */
+.card-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--borda);
+  font-size: .88rem;
+}
+.destino::before { content: "📍 "; }
+.prazo::before { content: "⏱ "; }
+.prazo.atrasado { color: var(--vermelho); font-weight: 700; }
+
+.vazio { color: var(--suave); text-align: center; padding: 24px; border: 1px dashed var(--borda); border-radius: var(--raio); }
+
+.rodape { text-align: center; color: var(--suave); font-size: .75rem; padding: 20px; }

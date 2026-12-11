@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Frota Logística</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <h1>▣ CONTROLE DE FROTA</h1>
+      <span class="sub">Console de operações logísticas</span>
+    </div>
+    <div class="status-conexao">
+      <span id="indicador" class="led"></span>
+      <span id="modo">—</span>
+      <span id="relogio" class="relogio">--:--:--</span>
+      <button id="btnPausar" class="btn btn-sec" type="button">Pausar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="painel-resumo" aria-label="Resumo da frota">
+      <div class="kpi"><span class="kpi-val" id="kpiTotal">0</span><span class="kpi-lbl">Veículos</span></div>
+      <div class="kpi kpi-transito"><span class="kpi-val" id="kpiTransito">0</span><span class="kpi-lbl">Em Trânsito</span></div>
+      <div class="kpi kpi-disp"><span class="kpi-val" id="kpiDisp">0</span><span class="kpi-lbl">Disponível</span></div>
+      <div class="kpi kpi-manut"><span class="kpi-val" id="kpiManut">0</span><span class="kpi-lbl">Manutenção</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiEntregas">0</span><span class="kpi-lbl">Entregas</span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiValor">R$ 0</span><span class="kpi-lbl">Carga total</span></div>
+    </section>
+
+    <div id="alerta" class="alerta oculto" role="alert"></div>
+
+    <div class="colunas">
+      <!-- RECURSO 1: VEÍCULOS -->
+      <section class="coluna" aria-labelledby="tituloVeiculos">
+        <h2 id="tituloVeiculos">Veículos</h2>
+
+        <form id="formVeiculo" class="form" autocomplete="off">
+          <input type="hidden" id="veiculoId">
+          <div class="campo">
+            <label for="placa">Placa</label>
+            <input id="placa" maxlength="8" placeholder="ABC-1D23" required>
+          </div>
+          <div class="campo">
+            <label for="modelo">Modelo</label>
+            <input id="modelo" placeholder="Mercedes Accelo 815" required>
+          </div>
+          <div class="campo">
+            <label for="motorista">Motorista</label>
+            <input id="motorista" placeholder="Nome do motorista" required>
+          </div>
+          <div class="campo">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="Disponível">Disponível</option>
+              <option value="Em Trânsito">Em Trânsito</option>
+              <option value="Manutenção">Manutenção</option>
+            </select>
+          </div>
+          <div class="acoes-form">
+            <button class="btn" type="submit" id="btnSalvarVeiculo">Cadastrar veículo</button>
+            <button class="btn btn-sec oculto" type="button" id="btnCancelarVeiculo">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="filtros" role="group" aria-label="Filtrar por status">
+          <button class="chip ativo" data-filtro="Todos" type="button">Todos</button>
+          <button class="chip" data-filtro="Em Trânsito" type="button">Em Trânsito</button>
+          <button class="chip" data-filtro="Disponível" type="button">Disponível</button>
+          <button class="chip" data-filtro="Manutenção" type="button">Manutenção</button>
+        </div>
+
+        <div id="listaVeiculos" class="lista"></div>
+      </section>
+
+      <!-- RECURSO 2: ENTREGAS -->
+      <section class="coluna" aria-labelledby="tituloEntregas">
+        <h2 id="tituloEntregas">Entregas</h2>
+
+        <form id="formEntrega" class="form" autocomplete="off">
+          <input type="hidden" id="entregaId">
+          <div class="campo">
+            <label for="entregaVeiculo">Veículo</label>
+            <select id="entregaVeiculo" required></select>
+          </div>
+          <div class="campo">
+            <label for="destino">Destino (Cidade/UF)</label>
+            <input id="destino" placeholder="Campinas/SP" required>
+          </div>
+          <div class="campo">
+            <label for="valorCarga">Valor da carga (R$)</label>
+            <input id="valorCarga" type="number" min="0" step="0.01" placeholder="15000" required>
+          </div>
+          <div class="campo">
+            <label for="prazo">Prazo</label>
+            <input id="prazo" type="date" required>
+          </div>
+          <div class="acoes-form">
+            <button class="btn" type="submit" id="btnSalvarEntrega">Registrar entrega</button>
+            <button class="btn btn-sec oculto" type="button" id="btnCancelarEntrega">Cancelar</button>
+          </div>
+        </form>
+
+        <div id="listaEntregas" class="lista"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">Projeto Integrador · Desenvolvimento de Interfaces · Tema 6</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
